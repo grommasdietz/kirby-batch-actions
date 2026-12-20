@@ -3,7 +3,7 @@
     "description": "Adds status and field actions to the batch selection of page and file lists",
     "version": "1.0.0",
     "type": "kirby-plugin",
-    "license": "proprietary",
+    "license": "MIT",
     "authors": [
         {
             "name": "Grommas Dietz",
