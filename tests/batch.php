@@ -16,11 +16,11 @@ use Kirby\Form\Form;
 use Kirby\Panel\Ui\Dialog;
 use Kirby\Toolkit\HtmlString;
 
-// Runs the batch dialogs of a list with the plugins of the site, so
+// Runs the batch dialogs of a list with the plugins it is installed with for development, so
 // plugins that replace the same fields or dialogs take part. `client`
 // is a model of the office, whose hooks change records with their status.
-$base = dirname(__DIR__, 4);
-require $base . '/vendor/autoload.php';
+require dirname(__DIR__) . '/vendor/autoload.php';
+$plugins = require __DIR__ . '/Support/plugins.php';
 $root = sys_get_temp_dir() . '/batch-actions-' . bin2hex(random_bytes(6));
 
 $check = static function (bool $condition, string $message): void {
@@ -44,9 +44,9 @@ $fails = static function (Closure $action, string $class, string $message): Thro
 };
 
 // a fresh app for each request, as dialogs read the request of the app
-$boot = static function (array $request = [], string $user = 'fixture') use ($base, $root): App {
+$boot = static function (array $request = [], string $user = 'fixture') use ($plugins, $root): App {
     $app = new App([
-        'roots' => ['index' => $root, 'plugins' => $base . '/site/plugins', 'runtime' => $root . '/runtime'],
+        'roots' => ['index' => $root, 'plugins' => $plugins, 'runtime' => $root . '/runtime'],
         'users' => [
             ['id' => 'fixture', 'email' => 'fixture@example.test', 'role' => 'admin'],
             ['id' => 'other', 'email' => 'other@example.test', 'role' => 'admin'],

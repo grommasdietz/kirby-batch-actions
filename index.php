@@ -4,15 +4,31 @@ use GrommasDietz\BatchActions\Field\FileListField;
 use GrommasDietz\BatchActions\Field\PageListField;
 use Kirby\Cms\App;
 
-load([
-    'GrommasDietz\\BatchActions\\Actions'                         => 'src/Actions.php',
-    'GrommasDietz\\BatchActions\\Dialog\\BatchDialogController'   => 'src/Dialog/BatchDialogController.php',
-    'GrommasDietz\\BatchActions\\Dialog\\FieldsDialogController'  => 'src/Dialog/FieldsDialogController.php',
-    'GrommasDietz\\BatchActions\\Dialog\\StatusDialogController'  => 'src/Dialog/StatusDialogController.php',
-    'GrommasDietz\\BatchActions\\Field\\FileListField'            => 'src/Field/FileListField.php',
-    'GrommasDietz\\BatchActions\\Field\\HasBatchActions'          => 'src/Field/HasBatchActions.php',
-    'GrommasDietz\\BatchActions\\Field\\PageListField'            => 'src/Field/PageListField.php',
-], __DIR__);
+// Composer installations and the development playground already autoload the plugin and
+// its dependencies. Only a manual installation loads the plugin's own vendor folder, so the development
+// packages of a checkout never replace the site's.
+if (!class_exists(\GrommasDietz\BatchActions\Actions::class)) {
+    $autoload = __DIR__ . '/vendor/autoload.php';
+
+    if (is_file($autoload)) {
+        require_once $autoload;
+    } else {
+        spl_autoload_register(static function (string $class): void {
+            $prefix = 'GrommasDietz\\BatchActions\\';
+
+            if (!str_starts_with($class, $prefix)) {
+                return;
+            }
+
+            $relative = substr($class, strlen($prefix));
+            $file = __DIR__ . '/lib/' . str_replace('\\', '/', $relative) . '.php';
+
+            if (is_file($file)) {
+                require_once $file;
+            }
+        });
+    }
+}
 
 App::plugin(
     name: 'grommasdietz/batch-actions',

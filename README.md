@@ -1,15 +1,24 @@
-# Batch Actions
+# Kirby Batch Actions
 
 Extends the `batch` option of page and file lists. Besides deleting entries, editors change the status or fields of all selected entries at once, without opening each one.
-
-## Classification
-
-- Scope: `project-specific (custom)`
-- Mode: `opt-in`
 
 ## Requirements
 
 - Kirby 6.0.1 or later, below 7. Checked against Kirby 6.0.2
+- PHP 8.3 or later
+
+## Installation
+
+The repository is private for now. Add it to the `composer.json` of the site and require the plugin:
+
+```bash
+composer config repositories.kirby-batch-actions vcs https://github.com/grommasdietz/kirby-batch-actions
+composer require grommasdietz/kirby-batch-actions:dev-main
+```
+
+Composer suggests these plugins, which work together with this one:
+
+- [kirby-status-transitions](https://github.com/grommasdietz/kirby-status-transitions#readme): Offers only the statuses that a page may change to
 
 ---
 
@@ -164,7 +173,7 @@ Name the fields as in the blueprints of the entries. The dialog shows the ones t
 - Pages that already have the chosen status keep it, and with it their position
 - Kirby's rules apply, such as `options.changeStatus` and incomplete drafts
 
-### Fields
+### Field values
 
 - The dialog fills in the values that all selected entries share. A field with different values stays empty and says so in its help
 - Only the fields the editor changes are saved. The other fields keep the value of each entry
@@ -182,10 +191,10 @@ Name the fields as in the blueprints of the entries. The dialog shows the ones t
 ### With other plugins
 
 - [Kirby Blueprint Areas](https://github.com/grommasdietz/kirby-blueprint-areas) routes the dialogs of the fields in an area, so the actions work there as in a page view
-- [custom-model-drawer](../custom-model-drawer/README.md) keeps its drawer open, as the batch does not reload the view
-- [custom-open](../custom-open/README.md) replaces the same field classes. It extends the classes of this plugin when both run, so `open: drawer` and the batch actions combine
-- [custom-state-field](../custom-state-field/README.md) extends the list classes of this plugin, or those of custom-open, for its columns
-- [custom-status-transitions](../custom-status-transitions/README.md) limits the status options, see [Status](#status)
+- [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme) keeps its drawer open, as the batch does not reload the view
+- [kirby-open](https://github.com/grommasdietz/kirby-open#readme) replaces the same field classes. It extends the classes of this plugin when both run, so `open: drawer` and the batch actions combine
+- [kirby-state-field](https://github.com/grommasdietz/kirby-state-field#readme) extends the list classes of this plugin, or those of kirby-open, for its columns
+- [kirby-status-transitions](https://github.com/grommasdietz/kirby-status-transitions#readme) limits the status options, see [Status](#status)
 
 ---
 
@@ -222,20 +231,20 @@ The trait `GrommasDietz\BatchActions\Field\HasBatchActions` works in any class t
 
 ## Tests
 
-`composer verify:batch-actions` runs [tests/batch.php](tests/batch.php), which is part of `composer verify`. It creates a temporary site with the plugins of this project and runs both dialogs: options, selection, status changes with renumbering and Status Transitions, all-or-nothing checks, locks, unsaved changes and file lists.
+`composer test:checks` runs [tests/batch.php](tests/batch.php), which is part of `composer verify`. It creates a temporary site with the plugins of this project and runs both dialogs: options, selection, status changes with renumbering and Status Transitions, all-or-nothing checks, locks, unsaved changes and file lists.
 
 ---
 
 ## Limitations
 
 > [!IMPORTANT]
-> The plugin replaces the classes of the `pagelist` and `filelist` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these classes must extend this plugin's classes, as custom-open does.
+> The plugin replaces the classes of the `pagelist` and `filelist` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these classes must extend this plugin's classes, as kirby-open does.
 
 - Fields whose options or queries depend on the entry, such as pickers or selects with `query`, take them from the first selected entry
 - A field with different values is only saved when the editor changes it. To empty it, enter a value and remove it again. To turn off a toggle, turn it on and off
 - `when` conditions that refer to fields outside the dialog are removed, so these fields always show
-- custom-open detects this plugin by its classes. It loads after this plugin by its folder name, or through Composer's autoloader
+- kirby-open detects this plugin by its classes. It loads after this plugin by its folder name, or through Composer's autoloader
 
 ## License
 
-[GD Proprietary License](LICENSE.md) © 2026 Grommas Dietz
+[GD Commercial Plugin License](LICENSE.md) © 2026 Grommas Dietz
