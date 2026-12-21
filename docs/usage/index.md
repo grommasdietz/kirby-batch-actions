@@ -1,6 +1,6 @@
 # Usage
 
-Extends the `batch` option of page and file lists. Besides deleting entries, editors change the status or fields of all selected entries at once, without opening each one.
+Extends the `batch` option of page and file lists. Besides deleting entries, editors change the status or fields of all selected entries at once.
 
 ---
 
