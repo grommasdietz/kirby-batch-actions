@@ -174,8 +174,8 @@ Name the fields as in the blueprints of the entries. The dialog shows the ones t
 
 - [Kirby Blueprint Areas](https://github.com/grommasdietz/kirby-blueprint-areas) routes the dialogs of the fields in an area, so the actions work there as in a page view
 - [kirby-model-drawer](https://github.com/grommasdietz/kirby-model-drawer#readme) keeps its drawer open, as the batch does not reload the view
-- [kirby-blueprint-open](https://github.com/grommasdietz/kirby-blueprint-open#readme) replaces the same field classes. It extends the classes of this plugin when both run, so `open: drawer` and the batch actions combine
-- [kirby-field-state](https://github.com/grommasdietz/kirby-field-state#readme) extends the list classes of this plugin, or those of kirby-blueprint-open, for its columns
+- [kirby-option-open](https://github.com/grommasdietz/kirby-option-open#readme) replaces the same field classes. It extends the classes of this plugin when both run, so `open: drawer` and the batch actions combine
+- [kirby-field-state](https://github.com/grommasdietz/kirby-field-state#readme) extends the list classes of this plugin, or those of kirby-option-open, for its columns
 - [kirby-status-transitions](https://github.com/grommasdietz/kirby-status-transitions#readme) limits the status options, see [Status](#status)
 
 ---
@@ -183,12 +183,12 @@ Name the fields as in the blueprints of the entries. The dialog shows the ones t
 ## Limitations
 
 > [!IMPORTANT]
-> The plugin replaces the classes of the `pagelist` and `filelist` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these classes must extend this plugin's classes, as kirby-blueprint-open does.
+> The plugin replaces the classes of the `pagelist` and `filelist` fields and extends their internal Panel components. Test it again after every Kirby update. Another plugin that replaces one of these classes must extend this plugin's classes, as kirby-option-open does.
 
 - Fields whose options or queries depend on the entry, such as pickers or selects with `query`, take them from the first selected entry
 - A field with different values is only saved when the editor changes it. To empty it, enter a value and remove it again. To turn off a toggle, turn it on and off
 - `when` conditions that refer to fields outside the dialog are removed, so these fields always show
-- kirby-blueprint-open detects this plugin by its classes. It loads after this plugin by its folder name, or through Composer's autoloader
+- kirby-option-open detects this plugin by its classes. It loads after this plugin by its folder name, or through Composer's autoloader
 
 ---
 

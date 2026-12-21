@@ -7,7 +7,7 @@
  *
  * The list fields are extended once all plugin components are installed,
  * on top of what other plugins registered under the same names, such as
- * `open: drawer` from kirby-blueprint-open. The Panel keeps one component per
+ * `open: drawer` from kirby-option-open. The Panel keeps one component per
  * name, so registering them as components would replace those.
  */
 (() => {
