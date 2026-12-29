@@ -1,12 +1,12 @@
 <?php
 
-declare(strict_types=1);
+declare(strict_types = 1);
 
 namespace GrommasDietz\BatchActions\Tests\Unit;
 
-use Kirby\Cms\App;
 use GrommasDietz\BatchActions\Tests\Support\TestEnvironment;
 use GrommasDietz\BatchActions\Tests\TestCase;
+use Kirby\Cms\App;
 use PHPUnit\Framework\Attributes\PreserveGlobalState;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 

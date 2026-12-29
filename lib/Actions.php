@@ -66,7 +66,7 @@ final class Actions
     }
 
     /**
-     * @param bool $pages Whether the list shows pages, the only models with a status
+     * @param $pages Whether the list shows pages, the only models with a status
      * @throws InvalidArgumentException If the option is invalid
      */
     public static function from(mixed $batch, bool $pages = true): self
